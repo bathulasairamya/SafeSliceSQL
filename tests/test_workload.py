@@ -16,6 +16,14 @@ def test_load_workload_parses_queries():
     assert all(query.strip().startswith("SELECT") for query in queries)
 
 
+def test_testing_employees_workload_uses_supported_queries():
+    """Every query in the Employees test workload should be supported."""
+    analysis = analyze_workload(Path("workloads/testing_employees.sql"), engine=None)
+
+    assert len(analysis.queries) == 10
+    assert not analysis.excluded_queries
+
+
 def test_analyze_workload_extracts_query_features():
     """Workload analysis should classify tables, joins, filters, and aggregates."""
     analysis = analyze_workload(Path("workloads/workload.sql"), engine=None)
